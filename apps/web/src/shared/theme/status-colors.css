@@ -1,0 +1,24 @@
+/*
+ * Colours of the four statuses, kept apart from theme.css so that a new theme leaves them alone.
+ * Checked for contrast and colour blindness on white and near-black. Always shown with a label.
+ */
+:root {
+  --status-pending: #b87a00;
+  --status-accepted: #2a78d6;
+  --status-completed: #159a66;
+  --status-cancelled: #8e3fa8;
+}
+
+.dark {
+  --status-pending: #c98500;
+  --status-accepted: #3987e5;
+  --status-completed: #199e70;
+  --status-cancelled: #a95fd0;
+}
+
+@theme inline {
+  --color-status-pending: var(--status-pending);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-completed: var(--status-completed);
+  --color-status-cancelled: var(--status-cancelled);
+}
