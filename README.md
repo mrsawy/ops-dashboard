@@ -19,7 +19,7 @@ pnpm dev          # with Docker
 pnpm dev:local    # without Docker
 ```
 
-Open <http://localhost:3000>. The sign-in form is already filled in.
+Open <http://localhost:4132>. The sign-in form is already filled in.
 
 | Role             | Email             | Password           |
 | ---------------- | ----------------- | ------------------ |
@@ -30,13 +30,13 @@ Open <http://localhost:3000>. The sign-in form is already filled in.
 builds `ops-shared`, starts both apps with live reload, and checks that the pages and sign-in work
 before it says so. The first run takes a few minutes.
 
-Ports 3000 and 4000 must be free. Use `localhost`, not `127.0.0.1`: the session cookie belongs to the host name.
+Ports 4132 and 4125 must be free. Use `localhost`, not `127.0.0.1`: the session cookie belongs to the host name.
 
 | Command                                            | What it does                                                                    |
 | -------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `pnpm docker:up` / `docker:down`                   | The production build of both apps in Docker                                     |
 | `pnpm test`                                        | Unit, component and API tests (Vitest)                                          |
-| `pnpm test:e2e`                                    | Builds both apps and runs the browser tests (Playwright) on ports 3200 and 4200 |
+| `pnpm test:e2e`                                    | Builds both apps and runs the browser tests (Playwright) on ports 4232 and 4225 |
 | `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | Static checks                                                                   |
 | `pnpm env:init`                                    | Creates the `.env` files. The `dev` and `docker:up` commands do this for you    |
 
@@ -59,9 +59,9 @@ without it; `pnpm env:init` writes a random one. Useful to try: `SESSION_TTL_SEC
 
 ```
 Browser
-  |-- pages ------------> Next.js :3000
-  |-- REST -------------> NestJS  :4000 --> in-memory data
-  `-- Socket.IO --------> NestJS  :4000        ^        |
+  |-- pages ------------> Next.js :4132
+  |-- REST -------------> NestJS  :4125 --> in-memory data
+  `-- Socket.IO --------> NestJS  :4125        ^        |
                                            simulator  events
 ```
 

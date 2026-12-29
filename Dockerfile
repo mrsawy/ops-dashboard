@@ -24,7 +24,7 @@ RUN --mount=type=cache,id=ops-pnpm-store,target=/pnpm-store \
 
 FROM build AS build-web
 # Part of the browser's code, so it is fixed here and not when the container starts.
-ARG NEXT_PUBLIC_API_URL=http://localhost:4000
+ARG NEXT_PUBLIC_API_URL=http://localhost:4125
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1
 COPY apps/web apps/web
 RUN pnpm --filter @ops/web build
@@ -34,14 +34,14 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build-api /out ./
 USER node
-EXPOSE 4000
+EXPOSE 4125
 CMD ["node", "dist/src/main.js"]
 
 FROM ${NODE_IMAGE} AS web
-ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000 NEXT_TELEMETRY_DISABLED=1
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=4132 NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY --from=build-web /repo/apps/web/.next/standalone ./
 COPY --from=build-web /repo/apps/web/.next/static apps/web/.next/static
 USER node
-EXPOSE 3000
+EXPOSE 4132
 CMD ["node", "apps/web/server.js"]

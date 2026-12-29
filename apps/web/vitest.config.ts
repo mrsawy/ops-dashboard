@@ -7,9 +7,9 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   test: {
     environment: 'jsdom',
-    environmentOptions: { jsdom: { url: 'http://localhost:3000/' } },
+    environmentOptions: { jsdom: { url: 'http://localhost:4132/' } },
     include: ['src/**/__tests__/**/*.test.{ts,tsx}'],
     setupFiles: ['src/shared/testing/setup.ts'],
-    env: { NEXT_PUBLIC_API_URL: 'http://localhost:3000' },
+    env: { NEXT_PUBLIC_API_URL: 'http://localhost:4132' },
   },
 });

@@ -38,11 +38,11 @@ services:
     <<: *app
     command: pnpm --filter @ops/api dev
     env_file: apps/api/.env
-    ports: ['127.0.0.1:4000:4000']
+    ports: ['127.0.0.1:4125:4125']
     depends_on:
       shared: { condition: service_healthy }
     healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4000/health']
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4125/health']
       interval: 2s
       timeout: 3s
       retries: 60
@@ -53,12 +53,12 @@ services:
     env_file: apps/web/.env
     environment:
       NEXT_TELEMETRY_DISABLED: 1
-    ports: ['127.0.0.1:3000:3000']
+    ports: ['127.0.0.1:4132:4132']
     depends_on:
       api: { condition: service_healthy }
     healthcheck:
       # The first answer compiles the page.
-      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/login']
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4132/login']
       interval: 3s
       timeout: 30s
       retries: 30

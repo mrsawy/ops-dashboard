@@ -1,7 +1,7 @@
 # Shared by dev.sh and docker-up.sh.
 NODE_IMAGE=node:24-alpine
-WEB=http://localhost:3000
-API=http://localhost:4000
+WEB=http://localhost:4132
+API=http://localhost:4125
 
 fail() {
   echo "$1" >&2

@@ -7,5 +7,5 @@ node scripts/env-init.mjs
 echo "Building ops-shared"
 pnpm build:shared
 
-echo "Dashboard: http://localhost:3000   API: http://localhost:4000"
+echo "Dashboard: http://localhost:4132   API: http://localhost:4125"
 exec pnpm --parallel --filter ops-shared --filter @ops/api --filter @ops/web dev

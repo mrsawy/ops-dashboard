@@ -8,7 +8,7 @@ import { configureApp } from '@/common/http/configure-app.util';
 import { parseEnv } from '@/config/env.schema';
 import { EnvService } from '@/config/env.service';
 
-export const ORIGIN = 'http://localhost:3000';
+export const ORIGIN = 'http://localhost:4132';
 export const ADMIN = { email: 'admin@ops.test', password: 'admin-demo-1234' };
 export const VIEWER = { email: 'viewer@ops.test', password: 'viewer-demo-1234' };
 
