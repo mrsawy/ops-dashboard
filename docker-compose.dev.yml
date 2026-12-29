@@ -1,0 +1,72 @@
+# Both apps from the source code, with live reload: `pnpm dev`.
+name: ops-dashboard-dev
+
+x-app: &app
+  build: { context: ., target: dev }
+  image: ops-dashboard-dev
+  init: true
+  volumes:
+    - .:/repo
+    # Linux has its own dependencies, apart from those of the host.
+    - store:/pnpm-store
+    - modules-root:/repo/node_modules
+    - modules-api:/repo/apps/api/node_modules
+    - modules-web:/repo/apps/web/node_modules
+    - modules-shared:/repo/packages/shared/node_modules
+    - next:/repo/apps/web/.next
+
+services:
+  # Installs the dependencies if the lockfile changed, builds ops-shared, and keeps
+  # building it as it changes.
+  shared:
+    <<: *app
+    command: >
+      sh -c "rm -f /tmp/ready
+      && (cmp -s pnpm-lock.yaml node_modules/.installed-lock.yaml
+      || (pnpm install --frozen-lockfile --store-dir /pnpm-store
+      && cp pnpm-lock.yaml node_modules/.installed-lock.yaml))
+      && pnpm --filter ops-shared build
+      && touch /tmp/ready
+      && exec pnpm --filter ops-shared dev"
+    healthcheck:
+      test: ['CMD', 'test', '-f', '/tmp/ready']
+      interval: 2s
+      # 15 minutes: the first run downloads every dependency.
+      retries: 450
+
+  api:
+    <<: *app
+    command: pnpm --filter @ops/api dev
+    env_file: apps/api/.env
+    ports: ['127.0.0.1:4000:4000']
+    depends_on:
+      shared: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4000/health']
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  web:
+    <<: *app
+    command: pnpm --filter @ops/web dev
+    env_file: apps/web/.env
+    environment:
+      NEXT_TELEMETRY_DISABLED: 1
+    ports: ['127.0.0.1:3000:3000']
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      # The first answer compiles the page.
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/login']
+      interval: 3s
+      timeout: 30s
+      retries: 30
+
+volumes:
+  store:
+  modules-root:
+  modules-api:
+  modules-web:
+  modules-shared:
+  next:

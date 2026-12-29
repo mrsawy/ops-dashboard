@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const SECURITY_HEADERS = [
@@ -13,7 +14,11 @@ const SECURITY_HEADERS = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
+  // The workspace root, so that the standalone build finds ops-shared.
+  outputFileTracingRoot: fileURLToPath(new URL('../..', import.meta.url)),
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   headers: async () => [{ source: '/:path*', headers: SECURITY_HEADERS }],
 };
