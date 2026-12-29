@@ -1,0 +1,34 @@
+{
+  "name": "ops-dashboard",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "scripts/dev.sh",
+    "dev:local": "scripts/dev-local.sh",
+    "dev:down": "docker compose -f docker-compose.dev.yml down",
+    "docker:up": "scripts/docker-up.sh",
+    "docker:down": "docker compose down",
+    "env:init": "node scripts/env-init.mjs",
+    "build": "pnpm build:shared && pnpm --filter @ops/api --filter @ops/web build",
+    "build:shared": "pnpm --filter ops-shared build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm build:shared && pnpm -r --if-present typecheck",
+    "test": "pnpm build:shared && pnpm -r --if-present test",
+    "test:e2e": "pnpm build:shared && pnpm --filter @ops/api build && pnpm --filter @ops/web build:e2e && pnpm --filter @ops/web test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
