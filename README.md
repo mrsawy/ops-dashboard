@@ -74,7 +74,8 @@ behind a Next route handler by changing one `*.action.ts` file.
 change is allowed, raises the version, saves and sends the event, so the API and events cannot disagree.
 
 **Folder structure.** Code is grouped by feature, and a feature is used only through its `index.ts`.
-ESLint and a structure test enforce this.
+ESLint and a structure test enforce this. See [web](apps/web/docs/folder-structure.md) and
+[API](apps/api/docs/folder-structure.md).
 
 ### Endpoints
 
@@ -154,3 +155,38 @@ The theme is plain black and white, with the standard shadcn variables in
 
 Every functional requirement is covered. Optional extras included: WebSocket transport, marker
 clustering, a status chart, CSV export, Docker and CI.
+
+## AI tools
+
+I used **Claude Code** (Anthropic) as a development tool. I made the main product and architecture
+decisions; it explained the options, then wrote the code, tests and documentation to a plan I had approved.
+
+### How we worked
+
+1. **Questions first.** Before any code, Claude put 31 design and setup questions to me, each with options, their trade-offs and usually a recommendation. I chose the answer to each one.
+2. **Then a plan.** My answers became a written plan. I changed its data flow, mutations, UI and folder structure before approving it.
+3. **Then the build.** Claude worked through the plan in phases, choosing smaller implementation details within it.
+4. **Checks.** Lint, type checks, unit, API and browser tests run in CI on every push.
+
+| Role         | Me                                                           | Claude Code                                 |
+| ------------ | ------------------------------------------------------------ | ------------------------------------------- |
+| Architecture | Chose the backend, data flow, security and folder structure  | Explained options and trade-offs            |
+| Product      | Chose the pages, permissions display, theme, data and extras | Suggested defaults                          |
+| Code         | Set the standards, based on the structure of another project | Wrote the code to those standards           |
+| Tests        | Chose the tools and approved the test plan                   | Wrote and ran the tests, and fixed failures |
+
+### Where I chose differently
+
+I did not simply accept the recommendations. These choices shaped the project most:
+
+| Topic             | Claude recommended                  | I chose                                                            |
+| ----------------- | ----------------------------------- | ------------------------------------------------------------------ |
+| Backend           | One custom server inside Next.js    | A separate NestJS API                                              |
+| Live updates      | Server-sent events, then plain `ws` | WebSocket with Socket.IO                                           |
+| Browser to API    | A proxy through Next.js             | Direct calls: the data is live, so Next.js caching adds nothing    |
+| Changes in the UI | Wait for the server                 | Optimistic: update at once, confirm on success, roll back on error |
+| Session           | Opaque ID in a cookie               | Signed JWT in an httpOnly cookie                                   |
+| JWT secret        | A fallback value for development    | Always required: the API does not start without it                 |
+| CSRF              | `Origin` check only                 | `Origin` check and a CSRF token                                    |
+| Validation        | Shared Zod schemas                  | NestJS DTOs with shared types                                      |
+| Test data         | 60 requests, 8 providers            | 500 requests, 25 providers                                         |

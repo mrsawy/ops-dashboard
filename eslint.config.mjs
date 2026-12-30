@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// Import boundaries of the web app.
+// Import boundaries of the web app (apps/web/docs/folder-structure.md).
 // Each block replaces the previous one for the same files, so each repeats the full list.
 const TANSTACK = {
   name: '@tanstack/react-query',

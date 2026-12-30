@@ -3,7 +3,7 @@ import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// The folder structure rules that ESLint cannot see.
+// The rules of docs/folder-structure.md that ESLint cannot see.
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = readdirSync(SRC, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
