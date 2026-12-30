@@ -11,14 +11,17 @@ All data is made up.
 
 ## Run it
 
-Needs [pnpm](https://pnpm.io) 12, Node.js 22 or newer, and Docker (optional). On Windows, also [Git for Windows](https://git-scm.com), whose bash runs the scripts.
+Needs Node.js 22 or newer (which brings npm) and Docker (optional). On Windows, also [Git for Windows](https://git-scm.com), whose bash runs the scripts.
 
 ```sh
-pnpm dev
+npm run dev
 ```
 
-That is the only command: pnpm installs the dependencies itself before it runs. Without Docker, use
-`pnpm dev:local` instead.
+That is the only command, and you do not need pnpm: the containers install the dependencies. Without
+Docker, use `npm run dev:local` instead, which installs them on your machine first.
+
+The project is still a pnpm workspace, so do not run `npm install`. Where pnpm is needed outside Docker,
+`npx` downloads the version pinned in `package.json`.
 
 Open <http://localhost:4132>. The sign-in form is already filled in.
 
@@ -27,26 +30,40 @@ Open <http://localhost:4132>. The sign-in form is already filled in.
 | Operations admin | `admin@ops.test`  | `admin-demo-1234`  |
 | Read-only viewer | `viewer@ops.test` | `viewer-demo-1234` |
 
-`pnpm dev` downloads the Node image if it is missing, starts the containers, installs dependencies,
+`npm run dev` downloads the Node image if it is missing, starts the containers, installs dependencies,
 builds `ops-shared`, starts both apps with live reload, and checks that the pages and sign-in work
 before it says so. The first run takes a few minutes.
 
 Ports 4132 and 4125 must be free. Use `localhost`, not `127.0.0.1`: the session cookie belongs to the host name.
 
-| Command                                            | What it does                                                                    |
-| -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `pnpm docker:up` / `docker:down`                   | The production build of both apps in Docker                                     |
-| `pnpm test`                                        | Unit, component and API tests (Vitest)                                          |
-| `pnpm test:e2e`                                    | Builds both apps and runs the browser tests (Playwright) on ports 4232 and 4225 |
-| `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | Static checks                                                                   |
-| `pnpm env:init`                                    | Creates the `.env` files. The `dev` and `docker:up` commands do this for you    |
+| Command               | What it does                                                                 |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev:down`    | Removes the containers of `npm run dev`                                      |
+| `npm run docker:up`   | Builds and starts the production version of both apps in Docker              |
+| `npm run docker:down` | Stops it                                                                     |
+| `npm run env:init`    | Creates the `.env` files. The `dev` and `docker:up` commands do this for you |
 
-The first browser test run needs `pnpm --filter @ops/web exec playwright install chromium`.
+### Tests and checks
+
+These run on your machine and use pnpm. Install the dependencies once, then run what you need:
+
+```sh
+npx pnpm@12.15.0 install
+npx pnpm@12.15.0 test
+```
+
+| After `npx pnpm@12.15.0`            | What it does                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `test`                              | Unit, component and API tests (Vitest)                                          |
+| `test:e2e`                          | Builds both apps and runs the browser tests (Playwright) on ports 4232 and 4225 |
+| `lint`, `typecheck`, `format:check` | Static checks, one at a time                                                    |
+
+The first browser test run needs `npx pnpm@12.15.0 --filter @ops/web exec playwright install chromium`.
 
 ### Environment
 
 `.env.example` in each app lists every variable. `JWT_SECRET` is required and the API does not start
-without it; `pnpm env:init` writes a random one. Useful to try: `SESSION_TTL_SECONDS=30` in
+without it; `npm run env:init` writes a random one. Useful to try: `SESSION_TTL_SECONDS=30` in
 `apps/api/.env` shows an expiring session.
 
 ## What to look at
@@ -139,7 +156,7 @@ The test accounts on the sign-in page are read by the Next.js server and shown o
 
 The theme is plain black and white, with the standard shadcn variables in
 `apps/web/src/shared/theme/theme.css`. In `apps/web`, run
-`pnpm dlx shadcn@latest add https://tweakcn.com/r/themes/<name>.json`, or paste an export from
+`npx shadcn@latest add https://tweakcn.com/r/themes/<name>.json`, or paste an export from
 [tweakcn](https://tweakcn.com). Status colours are in `status-colors.css` and stay as they are.
 
 ## Assumptions and limits
@@ -151,7 +168,7 @@ The theme is plain black and white, with the standard shadcn variables in
 - Stale locations compare the server's time with the browser's clock, so a wrong clock shows wrong ages.
 - The map background comes from OpenStreetMap and needs internet access. Without it, the markers and list still work.
 - Sign-in has no rate limit.
-- On Linux, `pnpm dev` leaves build folders owned by root. `pnpm dev:local` does not.
+- On Linux, `npm run dev` leaves build folders owned by root. `npm run dev:local` does not.
 
 Every functional requirement is covered. Optional extras included: WebSocket transport, marker
 clustering, a status chart, CSV export, Docker and CI.

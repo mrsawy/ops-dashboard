@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# `pnpm docker:up`: builds and starts the production version of both apps, and checks that they work.
+# `npm run docker:up`: builds and starts the production version of both apps, and checks that they work.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/docker-common.sh
@@ -10,4 +10,4 @@ if ! docker compose up --build --detach --wait; then
   fail "A container did not start. Its last lines are above."
 fi
 verify
-echo "  'pnpm docker:down' stops both."
+echo "  'npm run docker:down' stops both."

@@ -1,4 +1,4 @@
-// Runs a shell script from a package.json script, also on Windows. pnpm runs those with cmd.exe, which
+// Runs a shell script from a package.json script, also on Windows. npm and pnpm run those with cmd.exe, which
 // cannot run a .sh file, and where `bash` is the one of WSL. Git for Windows brings the bash used here.
 import { execFileSync, spawn } from 'node:child_process';
 import { resolve } from 'node:path';

@@ -10,9 +10,9 @@ fail() {
 
 # Docker runs, the .env files exist and the base image is here, downloaded if it was missing.
 prepare() {
-  command -v docker >/dev/null || fail "Docker is not installed. Use 'pnpm dev:local' to run without it."
+  command -v docker >/dev/null || fail "Docker is not installed. Use 'npm run dev:local' to run without it."
   docker info >/dev/null 2>&1 ||
-    fail "Docker is not running. Start it and try again, or use 'pnpm dev:local' to run without it."
+    fail "Docker is not running. Start it and try again, or use 'npm run dev:local' to run without it."
   node scripts/env-init.mjs
   if docker image inspect "$NODE_IMAGE" >/dev/null 2>&1; then
     echo "Image $NODE_IMAGE is already here."

@@ -1,4 +1,4 @@
-# The production build of both apps: `pnpm docker:up`.
+# The production build of both apps: `npm run docker:up`.
 name: ops-dashboard
 
 services:

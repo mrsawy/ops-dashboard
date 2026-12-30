@@ -6,8 +6,8 @@ export const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4125),
   WEB_ORIGIN: z.url().default('http://localhost:4132'),
   JWT_SECRET: z
-    .string({ error: 'is required. Run `pnpm env:init`.' })
-    .min(32, 'must have at least 32 characters. Run `pnpm env:init`.'),
+    .string({ error: 'is required. Run `npm run env:init`.' })
+    .min(32, 'must have at least 32 characters. Run `npm run env:init`.'),
   SESSION_TTL_SECONDS: z.coerce.number().int().positive().default(1800),
   COOKIE_SECURE: flag.default(true),
   /** Parent domain shared by the web app and the API in production, for example `.example.com`. */

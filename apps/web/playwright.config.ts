@@ -3,7 +3,7 @@ import { API_URL, WEB_URL } from './e2e/support/urls';
 
 const isCi = Boolean(process.env.CI);
 
-/** Own ports and an own build folder, so the tests run next to `pnpm dev`. Needs both apps built. */
+/** Own ports and an own build folder, so the tests run next to `npm run dev`. Needs both apps built. */
 export default defineConfig({
   testDir: './e2e',
   // All tests share one API, whose state they reset and change.

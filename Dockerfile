@@ -1,4 +1,4 @@
-# One file for both apps. Targets: `dev` (used by pnpm dev), `api` and `web`.
+# One file for both apps. Targets: `dev` (used by npm run dev), `api` and `web`.
 ARG NODE_IMAGE=node:24-alpine
 
 FROM ${NODE_IMAGE} AS dev

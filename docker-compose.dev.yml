@@ -1,4 +1,4 @@
-# Both apps from the source code, with live reload: `pnpm dev`.
+# Both apps from the source code, with live reload: `npm run dev`.
 name: ops-dashboard-dev
 
 x-app: &app
