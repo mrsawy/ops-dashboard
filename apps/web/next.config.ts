@@ -20,6 +20,8 @@ const config: NextConfig = {
   // The workspace root, so that the standalone build finds ops-shared.
   outputFileTracingRoot: fileURLToPath(new URL('../..', import.meta.url)),
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
+  // Set in Docker, which is not told when files on a Windows or macOS host change.
+  watchOptions: { pollIntervalMs: Number(process.env.WATCH_POLL_MS) || undefined },
   headers: async () => [{ source: '/:path*', headers: SECURITY_HEADERS }],
 };
 

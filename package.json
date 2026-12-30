@@ -6,10 +6,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "scripts/dev.sh",
-    "dev:local": "scripts/dev-local.sh",
+    "dev": "node scripts/sh.mjs scripts/dev.sh",
+    "dev:local": "node scripts/sh.mjs scripts/dev-local.sh",
     "dev:down": "docker compose -f docker-compose.dev.yml down",
-    "docker:up": "scripts/docker-up.sh",
+    "docker:up": "node scripts/sh.mjs scripts/docker-up.sh",
     "docker:down": "docker compose down",
     "env:init": "node scripts/env-init.mjs",
     "build": "pnpm build:shared && pnpm --filter @ops/api --filter @ops/web build",

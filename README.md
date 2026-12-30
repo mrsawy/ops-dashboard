@@ -11,13 +11,14 @@ All data is made up.
 
 ## Run it
 
-Needs [pnpm](https://pnpm.io) 12, Node.js 22 or newer, and Docker (optional).
+Needs [pnpm](https://pnpm.io) 12, Node.js 22 or newer, and Docker (optional). On Windows, also [Git for Windows](https://git-scm.com), whose bash runs the scripts.
 
 ```sh
-pnpm install
-pnpm dev          # with Docker
-pnpm dev:local    # without Docker
+pnpm dev
 ```
+
+That is the only command: pnpm installs the dependencies itself before it runs. Without Docker, use
+`pnpm dev:local` instead.
 
 Open <http://localhost:4132>. The sign-in form is already filled in.
 

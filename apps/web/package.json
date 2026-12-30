@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "build:e2e": "NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_API_URL=http://localhost:4225 next build"
+    "build:e2e": "node ../../scripts/sh.mjs -c \"NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_API_URL=http://localhost:4225 next build\""
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.37",

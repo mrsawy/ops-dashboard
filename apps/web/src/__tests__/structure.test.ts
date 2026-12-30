@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = readdirSync(SRC, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
-  .map((entry) => relative(SRC, join(entry.parentPath, entry.name)));
+  // With "/" on every system, as the rules below expect.
+  .map((entry) => relative(SRC, join(entry.parentPath, entry.name)).replaceAll('\\', '/'));
 const code = files.filter((file) => /\.tsx?$/.test(file));
 const read = (file: string) => readFileSync(join(SRC, file), 'utf8');
 const importsOf = (file: string) =>
